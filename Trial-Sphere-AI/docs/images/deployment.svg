@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<style>text{font-family:Arial,sans-serif;fill:#0f172a}.t{font-size:28px;font-weight:700}.s{font-size:14px}.box{fill:#fff;stroke:#7c3aed;stroke-width:2;rx:12;ry:12}</style>
+<rect width="1200" height="520" fill="#fff"/><text x="60" y="55" class="t">TRIAL-SPHERE-AI — Deployment (Docker/Local)</text>
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+<rect class="box" x="60" y="150" width="220" height="90"/><text x="110" y="190" class="s">Browser</text><text x="95" y="215" class="s">localhost:5173/3001</text>
+<rect class="box" x="360" y="130" width="240" height="130"/><text x="420" y="175" class="s">Frontend Container</text><text x="420" y="200" class="s">Nginx + built SPA</text><text x="420" y="225" class="s">proxies /api</text>
+<rect class="box" x="680" y="110" width="200" height="80"/><text x="725" y="155" class="s">Backend</text><text x="705" y="175" class="s">Spring Boot :8080</text>
+<rect class="box" x="680" y="230" width="200" height="80"/><text x="730" y="275" class="s">AI Service</text><text x="725" y="295" class="s">FastAPI :8001</text>
+<rect class="box" x="960" y="110" width="180" height="80"/><text x="1005" y="150" class="s">PostgreSQL</text><text x="1025" y="170" class="s">:5432</text>
+<rect class="box" x="960" y="230" width="180" height="80"/><text x="1020" y="270" class="s">Redis</text><text x="1025" y="290" class="s">:6379</text>
+<line x1="280" y1="195" x2="360" y2="195" stroke="#334155" stroke-width="2" marker-end="url(#m)"/>
+<line x1="600" y1="180" x2="680" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#m)"/>
+<line x1="780" y1="190" x2="780" y2="230" stroke="#334155" stroke-width="2" marker-end="url(#m)"/>
+<line x1="880" y1="150" x2="960" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#m)"/>
+<line x1="880" y1="170" x2="960" y2="260" stroke="#334155" stroke-width="2" marker-end="url(#m)"/>
+</svg>

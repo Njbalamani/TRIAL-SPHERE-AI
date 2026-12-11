@@ -1,0 +1,5 @@
+package com.trialsphere.repository;
+import com.trialsphere.domain.TmfArtifact; import org.springframework.data.jpa.repository.JpaRepository; import java.util.List;
+public interface TmfArtifactRepository extends JpaRepository<TmfArtifact, Long> {
+    List<TmfArtifact> findByStudyId(Long studyId);
+}

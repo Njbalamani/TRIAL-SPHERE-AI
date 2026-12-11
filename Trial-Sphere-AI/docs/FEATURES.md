@@ -1,0 +1,13 @@
+# Features (Implemented)
+- Premium landing page with 3D clinical trial network visualization (React Three Fiber) + responsive design.
+- Auth: register/login/JWT, protected routes, role-based UI access, demo accounts.
+- Command Center dashboard: live KPIs (studies, enrollment, sites, safety events, deviations, visits, milestones) + charts from real DB data.
+- Study management: create/list studies, status/phase/target enrollment, protocol/milestone records.
+- Site & investigator management: create/list sites and investigators, org linkage.
+- Participant management: de-identified registration, status workflow, consent records, eligibility assessments.
+- Visits & observations: schedule/update visits, record observations with rule-based data-quality flagging.
+- Safety & compliance: adverse events and protocol deviations with status tracking.
+- Documents: metadata + multipart upload and secure download via API.
+- AI analytics: enrollment forecast, data-quality analysis, document classification (operational, rule-based/heuristic; no clinical decisions).
+- Audit log: recorded key actions; RBAC-restricted access (admin/manager/monitor).
+- Infra: Dockerfiles/compose, Nginx, Linux scripts/systemd/monitoring/backup templates.

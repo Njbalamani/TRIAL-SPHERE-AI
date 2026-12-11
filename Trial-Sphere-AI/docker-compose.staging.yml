@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-trialsphere}
+      POSTGRES_USER: ${POSTGRES_USER:-trialsphere}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trialsphere}
+    ports: ["55433:5432"]
+    volumes: ["./.tmp/pgdata_staging:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trialsphere} -d ${POSTGRES_DB:-trialsphere}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6390:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ai-service:
+    build: ./ai-service
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports: ["8003:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-trialsphere}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-trialsphere}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-trialsphere}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-change-this-in-prod-very-long-secret-key-2026}
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:5173,http://localhost:3001
+      APP_AI_BASE_URL: http://ai-service:8001
+      MANAGEMENT_HEALTH_REDIS_ENABLED: "false"
+    ports: ["8086:8080"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/public/info"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    build: ./frontend
+    ports: ["3001:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+

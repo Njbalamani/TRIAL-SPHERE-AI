@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<style>text{font-family:Arial,sans-serif;fill:#0f172a}.t{font-size:28px;font-weight:700}.s{font-size:15px}.box{fill:#f8fafc;stroke:#0f766e;stroke-width:2;rx:14;ry:14}.db{fill:#ecfeff;stroke:#0891b2;stroke-width:2}</style>
+<rect width="1200" height="700" fill="#ffffff"/>
+<text x="60" y="60" class="t">TRIAL-SPHERE-AI — System Architecture (Actual Implementation)</text>
+<rect class="box" x="60" y="120" width="250" height="120"/><text x="95" y="170" class="s" font-size="20" font-weight="700">React + TypeScript UI</text><text x="95" y="200" class="s">Vite SPA, AuthContext, Axios</text><text x="95" y="225" class="s">Dashboards / eCRF / eTMF / Ops</text>
+<rect class="box" x="430" y="110" width="340" height="170"/><text x="470" y="155" class="s" font-size="20" font-weight="700">Spring Boot REST API</text><text x="470" y="185" class="s">JWT Auth + RBAC + Org scoping</text><text x="470" y="210" class="s">Clinical/Operations/Platform services</text><text x="470" y="235" class="s">CSV reports + Audit logging</text>
+<rect class="box" x="900" y="120" width="240" height="120"/><text x="935" y="170" class="s" font-size="20" font-weight="700">FastAPI AI Service</text><text x="935" y="200" class="s">Rule-based/heuristic endpoints</text><text x="935" y="225" class="s">No clinical decisions</text>
+<ellipse class="db" cx="520" cy="470" rx="150" ry="70"/><text x="455" y="465" class="s" font-size="20" font-weight="700">Database</text><text x="450" y="495" class="s">H2 dev/test | PostgreSQL</text>
+<rect class="box" x="760" y="420" width="260" height="100"/><text x="800" y="465" class="s" font-size="20" font-weight="700">Document Storage</text><text x="800" y="495" class="s">Local upload storage (configurable)</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+<line x1="310" y1="180" x2="430" y2="180" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="330" y="165" class="s">/api (JWT)</text>
+<line x1="770" y1="180" x2="900" y2="180" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="790" y="165" class="s">/predict,/analyze</text>
+<line x1="600" y1="280" x2="540" y2="400" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="560" y="350" class="s">JPA</text>
+<line x1="700" y1="280" x2="860" y2="420" stroke="#334155" stroke-width="2" marker-end="url(#a)"/><text x="760" y="350" class="s">files/metadata</text>
+<line x1="900" y1="210" x2="770" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+</svg>

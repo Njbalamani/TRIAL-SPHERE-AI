@@ -1,0 +1,17 @@
+﻿# systemd unit (template)
+# /etc/systemd/system/trialsphere.service
+[Unit]
+Description=TrialSphere AI (Docker Compose)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/trialsphere-ai
+ExecStart=/usr/bin/docker compose up -d --build
+ExecStop=/usr/bin/docker compose down
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

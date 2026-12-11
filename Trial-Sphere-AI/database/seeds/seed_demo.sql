@@ -1,0 +1,3 @@
+﻿-- Seed reference (app auto-seeds on first run via DataSeeder)
+-- Admin: admin@trialsphere.ai / Admin@123
+-- Manager: manager@trialsphere.ai / Manager@123

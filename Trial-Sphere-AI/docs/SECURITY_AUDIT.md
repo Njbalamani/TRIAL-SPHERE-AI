@@ -1,0 +1,11 @@
+# Security Audit (Implemented/Observed)
+- Passwords: BCrypt hashed.
+- Auth: JWT stateless; protected endpoints require Bearer token; unauthenticated -> 401 JSON; bad credentials -> 401.
+- RBAC: roles ADMIN/STUDY_MANAGER/INVESTIGATOR/COORDINATOR/MONITOR/DATA_MANAGER. Audit restricted to ADMIN/STUDY_MANAGER/MONITOR; DELETE restricted to ADMIN/STUDY_MANAGER.
+- Validation: Jakarta validation + service checks; centralized exception handling.
+- CORS: configured via env (`app.cors.allowed-origins`).
+- SQL injection: JPA parameterized queries.
+- XSS: React escaping by default; no dangerous HTML rendering used.
+- Secrets: env-based; `.env.example` provided; no hardcoded production secret required.
+- Audit: audit events recorded for key actions.
+- Gaps to harden for production: per-org tenant isolation enforcement on every query, CSRF (if cookie auth added), rate limiting, file scanning, HTTPS/HSTS, dependency scanning, full 21 CFR Part 11/GDPR formal assessment.

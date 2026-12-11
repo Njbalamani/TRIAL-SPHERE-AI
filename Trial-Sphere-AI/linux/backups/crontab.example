@@ -1,0 +1,6 @@
+﻿#!/usr/bin/env bash
+# Cron example (install with: crontab -e)
+# Daily DB backup at 02:30
+30 2 * * * /opt/trialsphere-ai/linux/scripts/backup_db.sh >> /var/log/trialsphere-backup.log 2>&1
+# Health check every 5 minutes
+*/5 * * * * /opt/trialsphere-ai/linux/monitoring/healthcheck.sh

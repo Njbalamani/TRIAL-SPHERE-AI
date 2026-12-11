@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Java/Maven
+**/backend/target/
+**/backend/data/
+*.log
+
+# Node
+**/frontend/node_modules/
+**/frontend/dist/
+
+# Env/OS
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Local temp
+.tmp/
+**/.tmp/
+*.pid
+
+# Docker local data
+**/pgdata*/
